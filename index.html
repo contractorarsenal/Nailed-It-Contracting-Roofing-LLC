@@ -412,15 +412,18 @@ footer{background:var(--ink);}
 </head>
 <body>
 
+
+<!-- DEMO TAB -->
+<a href="https://contractorarsenal.com" target="_blank" style="position:fixed;top:72px;right:0;z-index:9999;background:#dc2626;color:#fff;font-family:'Syne',sans-serif;font-size:.48rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px 5px 8px;border-radius:5px 0 0 5px;box-shadow:-2px 2px 10px rgba(220,38,38,.4);text-decoration:none;white-space:nowrap;">&#9679; LIVE DEMO</a>
 <!-- FLOAT CTA -->
 <div class="float-cta" id="floatCta">
-  <div class="float-bubble" id="floatBubble">
-    <span class="bubble-dot"></span><span id="bubbleMsg">Call Jim for a free estimate!</span>
+  <div class="float-bubble show" id="floatBubble">
+    <span class="bubble-dot"></span><span>Call Jim for a free estimate!</span>
   </div>
   <div class="float-btn-wrap">
     <a href="tel:+13604610404" class="float-btn">
       <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      (360) 461-0404
+      Contact Now
     </a>
     <button class="float-dismiss" onclick="dismissFloat()">&times;</button>
   </div>
@@ -1175,7 +1178,7 @@ footer{background:var(--ink);}
   <div class="container">
     <div class="footer-bottom">
       <span class="footer-copy">&copy; 2025 Nailed It Contracting &amp; Roofing LLC. All rights reserved. &middot; Clallam County, WA</span>
-      <span class="footer-dev">Built by <a href="https://contractorarsenal.com" target="_blank">Contractor Arsenal</a></span>
+      <span class="footer-dev">Built by <a href="https://contractorarsenal.com" target="_blank">ContractorArsenal.com</a></span>
     </div>
   </div>
 </footer>
@@ -1202,28 +1205,11 @@ function closeDrawer(){ drawer.classList.remove('open'); }
 
 let floatDismissed = false;
 const floatCta = document.getElementById('floatCta');
-const floatBubble = document.getElementById('floatBubble');
-const bubbleMsgs = ['Call Jim for a free estimate!', '5-Star rated in Clallam County.', 'Storm damage? Call now.'];
-let bubbleIdx = 0;
 window.addEventListener('scroll', () => {
   if (!floatDismissed && window.scrollY > 400) {
     floatCta.classList.add('vis');
-    setTimeout(() => {
-      floatBubble.classList.add('show');
-      setTimeout(() => rotateBubble(), 3000);
-    }, 800);
   }
 }, {passive: true});
-function rotateBubble(){
-  if (floatDismissed) return;
-  floatBubble.classList.remove('show');
-  setTimeout(() => {
-    bubbleIdx = (bubbleIdx + 1) % bubbleMsgs.length;
-    document.getElementById('bubbleMsg').textContent = bubbleMsgs[bubbleIdx];
-    floatBubble.classList.add('show');
-    setTimeout(rotateBubble, 4000);
-  }, 400);
-}
 function dismissFloat(){ floatDismissed = true; floatCta.classList.remove('vis'); }
 
 function toggleFAQ(el){
